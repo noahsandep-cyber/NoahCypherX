@@ -1,0 +1,46 @@
+.vault-container {
+  backdrop-filter: blur(18px);
+  background: rgba(30, 41, 59, 0.4);
+  transition: 0.3s ease;
+}
+.vault-container:hover {
+  box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+}
+.toggle-btn {
+  background: rgba(75, 85, 99, 0.5);
+  color: #e2e8f0;
+  padding: 6px 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.toggle-btn.active {
+  background: #06b6d4;
+  color: white;
+  box-shadow: 0 0 8px #06b6d4;
+}
+.cyber-btn {
+  background: linear-gradient(90deg, #06b6d4, #3b82f6);
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.cyber-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px cyan;
+}
+.cyber-btn-green {
+  background: linear-gradient(90deg, #10b981, #22c55e);
+  color: white;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+.cyber-btn-green:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #22c55e;
+}

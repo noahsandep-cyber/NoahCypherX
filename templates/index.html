@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOAH Secure Vault</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+
+<body class="bg-gradient-to-br from-gray-900 to-black text-gray-100 flex items-center justify-center min-h-screen">
+  <div class="vault-container p-10 rounded-3xl text-center w-[480px] shadow-cyan-500/30 shadow-2xl border border-cyan-800">
+    <h1 class="text-4xl font-extrabold text-cyan-400 mb-4 animate-pulse">NOAH Secure Vault</h1>
+    <p class="text-gray-400 mb-6">Encrypt & Decrypt your Text or Files securely 🔐</p>
+
+    <div class="toggle-container mb-6 flex justify-center gap-4">
+      <button id="textModeBtn" class="toggle-btn active">Text Mode</button>
+      <button id="fileModeBtn" class="toggle-btn">File Mode</button>
+    </div>
+
+    <!-- ENCRYPT FORM -->
+    <form id="encryptForm" action="/encrypt" method="post" enctype="multipart/form-data">
+      <input type="hidden" name="mode" id="mode" value="text">
+      <textarea name="text" id="textInput" class="w-full rounded-lg p-3 bg-gray-800 text-gray-100 h-32" placeholder="Enter text to encrypt..."></textarea>
+      <input type="file" name="file" id="fileInput" class="hidden w-full text-sm text-gray-400 mt-2" />
+      <input type="password" name="password" placeholder="Password" class="w-full mt-3 p-2 rounded-lg bg-gray-800" required />
+      <button type="submit" class="cyber-btn w-full mt-4">Encrypt</button>
+    </form>
+
+    <!-- DECRYPT FORM -->
+    <form id="decryptForm" action="/decrypt" method="post" enctype="multipart/form-data" class="mt-6">
+      <input type="hidden" name="mode" id="decMode" value="text">
+      <textarea name="text" id="decTextInput" class="w-full rounded-lg p-3 bg-gray-800 text-gray-100 h-32" placeholder="Paste encrypted text here..."></textarea>
+      <input type="file" name="file" id="decFileInput" class="hidden w-full text-sm text-gray-400 mt-2" />
+      <input type="password" name="password" placeholder="Password" class="w-full mt-3 p-2 rounded-lg bg-gray-800" required />
+      <button type="submit" class="cyber-btn-green w-full mt-4">Decrypt</button>
+    </form>
+
+    <div id="loader" class="hidden mt-6 text-cyan-400 animate-pulse">Processing... Please wait ⏳</div>
+    <div id="resultBox" class="hidden mt-4 text-left bg-gray-800 p-3 rounded-lg break-words"></div>
+    <a href="/logs" target="_blank" class="text-gray-500 text-sm mt-4 block hover:text-cyan-400">📜 View Logs</a>
+    <p class="text-xs text-gray-600 mt-6">Made with 💙 by <b>Noah</b></p>
+  </div>
+</body>
+</html>
